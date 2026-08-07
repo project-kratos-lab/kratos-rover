@@ -1,4 +1,4 @@
-name: Kratos Validation Pipeline
+name: Kratos Rover Integration Pipeline
 
 on:
   pull_request:
@@ -19,28 +19,24 @@ jobs:
         run: |
           apt-get update
           apt-get install -y python3-colcon-common-extensions clang-format
-      - name: Resolve ROS Dependencies
-        run: |
-          rosdep init || true
-          rosdep update
-          rosdep install --from-paths src --ignore-src -r -y
+
       - name: Code Quality Check (Linting)
         run: |
-          # Checks all C++ files for syntax formatting and ROS 2 standard compliance
+          # Scans the entire kratos-rover repository for C++ files
           ament_lint_cpp .
 
       - name: Compile Workspace
         shell: bash
         run: |
           source /opt/ros/jazzy/setup.bash
-          colcon build --symlink-install --event-handlers console_direct+
+          # Recursively finds all package.xml files inside kratos-rover
+          colcon build --base-paths . --symlink-install --event-handlers console_direct+
 
       - name: Execute Unit Tests
         shell: bash
         run: |
           source /opt/ros/jazzy/setup.bash
+          # Sources the newly compiled packages before testing
           source install/setup.bash
           colcon test
           colcon test-result --all
-
-
