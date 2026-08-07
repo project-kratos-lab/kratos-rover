@@ -27,7 +27,7 @@ jobs:
       - name: Code Quality Check (Linting)
         run: |
           # Checks all C++ files for syntax formatting and ROS 2 standard compliance
-          ament_lint_cpp src/
+          ament_lint_cpp .
 
       - name: Compile Workspace
         shell: bash
@@ -41,6 +41,6 @@ jobs:
           source /opt/ros/jazzy/setup.bash
           source install/setup.bash
           colcon test
-          colcon test-result --all      
+          colcon test-result --all
 
 
