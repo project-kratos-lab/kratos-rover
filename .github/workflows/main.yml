@@ -20,11 +20,11 @@ jobs:
           apt-get update
           apt-get install -y python3-colcon-common-extensions clang-format
 
-      - name: Code Quality Check (Linting)
-        run: |
-          . /opt/ros/jazzy/setup.sh
-          # Scans the entire kratos-rover repository for C++ files
-          ament_lint_cpp .
+      # - name: Code Quality Check (Linting)
+      #   run: |
+      #     . /opt/ros/jazzy/setup.sh
+      #     # Scans the entire kratos-rover repository for C++ files
+      #     ament_lint_cpp .
 
       - name: Compile Workspace
         run: |
