@@ -23,7 +23,7 @@ jobs:
       - name: Code Quality Check (Linting)
         run: |
           # Scans the entire kratos-rover repository for C++ files
-          source /opt/ros/jazzy/setup.bash
+          . /opt/ros/jazzy/setup.bash
           ament_lint_cpp .
 
       - name: Compile Workspace
