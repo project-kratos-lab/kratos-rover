@@ -1,0 +1,46 @@
+name: Kratos Validation Pipeline
+
+on:
+  pull_request:
+    branches: [ "main" ]
+  push:
+    branches: [ "main" ]
+
+jobs:
+  validate_and_build:
+    runs-on: ubuntu-24.04
+    container:
+      image: osrf/ros:jazzy-desktop-full
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install Build Tools
+        run: |
+          apt-get update
+          apt-get install -y python3-colcon-common-extensions clang-format
+      - name: Resolve ROS Dependencies
+        run: |
+          rosdep init || true
+          rosdep update
+          rosdep install --from-paths src --ignore-src -r -y
+      - name: Code Quality Check (Linting)
+        run: |
+          # Checks all C++ files for syntax formatting and ROS 2 standard compliance
+          ament_lint_cpp src/
+
+      - name: Compile Workspace
+        shell: bash
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon build --symlink-install --event-handlers console_direct+
+
+      - name: Execute Unit Tests
+        shell: bash
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          source install/setup.bash
+          colcon test
+          colcon test-result --all      
+
+
