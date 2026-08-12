@@ -1,0 +1,33 @@
+sim_node:
+  ros__parameters:
+    # ── Simulation ──────────────────────────────────────────────
+    dt: 0.004             # Reduced for MPM stability
+    substeps: 10          # MPM substep count
+    gravity: [0.0, 0.0, -9.81]  # Earth physics
+
+    # ── Control gains (tuned for realistic terrain) ─────────────
+    kp_steer: 15.0
+    kv_steer: 2.0
+    kp_drive: 8.0
+    kv_drive: 1.0
+
+    # ── Terrain geometry ────────────────────────────────────────
+    terrain_size: 20.0
+    terrain_resolution: 0.1   # Finer grid for realism (200x200)
+
+    # ── Hill / loose soil ───────────────────────────────────────
+    hill_slope_deg: 25.0
+    hill_width: 3.0
+    hill_center_x: 6.0
+    hill_center_y: 0.0
+    mpm_max_particles: 150000  # Medium budget (~8GB VRAM)
+
+    # ── Rock scatter ────────────────────────────────────────────
+    pebble_count: 60          # 2-5 cm, zone 2-6 m
+    medium_rock_count: 30     # 10-30 cm, zone 6-12 m
+    boulder_count: 12         # 30-80 cm, zone 12+ m
+
+    # ── Martian colour palette ──────────────────────────────────
+    sand_color: [0.76, 0.55, 0.35]      # Dusty Mars regolith
+    rock_color: [0.35, 0.30, 0.25]      # Dark basalt
+    pebble_color: [0.65, 0.50, 0.38]    # Lighter tan pebbles
