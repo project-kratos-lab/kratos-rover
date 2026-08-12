@@ -29,13 +29,13 @@ jobs:
       - name: Install Build Tools
         run: |
           apt-get update
-          apt-get install -y python3-colcon-common-extensions clang-format ros-jazzy-ament-lint ros-jazzy-ament-lint-cpp
+          apt-get install -y python3-colcon-common-extensions clang-format ros-jazzy-ament-lint ros-jazzy-ament-cpplint ros-jazzy-ament-lint-auto
 
       - name: Code Quality Check (Linting)
         run: |
           source /opt/ros/jazzy/setup.bash
           # Scans the entire kratos-rover repository for C++ files
-          ament_lint_cpp .
+          ament_cpplint .
 
       - name: Compile Workspace
         run: |
